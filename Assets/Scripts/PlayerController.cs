@@ -52,6 +52,8 @@ public class PlayerController : MonoBehaviour
         if (!characterController.isGrounded)
             jumped = false;
 
+        currentMoveSpeed = runInput.IsPressed() ? RunningSpeed : WalkSpeed;
+
         HandleMovement(moveVector);
     }
 
