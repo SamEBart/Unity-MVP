@@ -532,7 +532,7 @@ MonoBehaviour:
   RunningSpeed: 9
   JumpForce: 8
   Gravity: 20
-  LookSensetivity: 0.2
+  LookSensetivity: 0.15
   LookAngleLimit: 90
 --- !u!1 &941098537
 GameObject:

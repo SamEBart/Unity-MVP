@@ -48,6 +48,7 @@ public class PlayerController : MonoBehaviour
     private void Update() 
     {
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
+        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
         if (!characterController.isGrounded)
             jumped = false;
@@ -55,6 +56,7 @@ public class PlayerController : MonoBehaviour
         currentMoveSpeed = runInput.IsPressed() ? RunningSpeed : WalkSpeed;
 
         HandleMovement(moveVector);
+        HandleLooking(mouseDelta);
     }
 
     private void HandleMovement(Vector2 moveVector) 
@@ -82,4 +84,14 @@ public class PlayerController : MonoBehaviour
     {
         jumped = true;
     }
+
+    private void HandleLooking(Vector2 mouseDelta)
+    {
+        lookAngle += -mouseDelta.y * LookSensetivity;
+        lookAngle = Mathf.Clamp(lookAngle, -LookAngleLimit, LookAngleLimit);
+
+        mainCamera.transform.localRotation = Quaternion.Euler(lookAngle, 0, 0);
+        transform.rotation *= Quaternion.Euler(0, mouseDelta.x * LookSensetivity, 0);
+    }
+
 }
