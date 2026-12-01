@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,6 +22,7 @@ public class PlayerController : MonoBehaviour
     private InputAction runInput;
 
     private InputAction jumpInput;
+    private bool jumped = false;
 
     private float currentMoveSpeed = 0.0f;
     private Vector3 moveDirection = Vector3.zero;
@@ -33,7 +35,9 @@ public class PlayerController : MonoBehaviour
 
         moveInput = InputSystem.actions.FindAction("Move");
         runInput = InputSystem.actions.FindAction("Sprint");
+
         jumpInput = InputSystem.actions.FindAction("Jump");
+        jumpInput.started += Jumped;
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -44,6 +48,9 @@ public class PlayerController : MonoBehaviour
     private void Update() 
     {
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
+
+        if (!characterController.isGrounded)
+            jumped = false;
 
         HandleMovement(moveVector);
     }
@@ -58,8 +65,19 @@ public class PlayerController : MonoBehaviour
         Vector2 newSpeed = new Vector2(moveVector.y * currentMoveSpeed, moveVector.x * currentMoveSpeed);
 
         moveDirection = (forward * newSpeed.x) + (right * newSpeed.y);
-        moveDirection.y = oldY;
+        if (jumped && characterController.isGrounded)
+            moveDirection.y = JumpForce;
+        else
+            moveDirection.y = oldY;
+        
+        if (!characterController.isGrounded)
+            moveDirection.y -= Gravity * Time.deltaTime;
 
         characterController.Move(moveDirection * Time.deltaTime);
+    }
+
+    private void Jumped(InputAction.CallbackContext _)
+    {
+        jumped = true;
     }
 }
