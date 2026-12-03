@@ -2,8 +2,11 @@ using UnityEngine;
 
 public class Door : MonoBehaviour
 {
+    public bool locked = true;
     public void Open()
     {
-        Destroy(gameObject);
+        if (!locked){
+            Destroy(gameObject);
+        }
     }
 }

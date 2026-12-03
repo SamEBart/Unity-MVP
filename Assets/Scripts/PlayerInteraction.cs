@@ -33,10 +33,16 @@ public class PlayerInteraction : MonoBehaviour
             if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
             {
                 Door door = hit.collider.GetComponentInParent<Door>();
+                LockObject obj = hit.collider.GetComponentInParent<LockObject>();
 
                 if (door != null)
                 {
                     door.Open();
+                }
+
+                if (obj != null)
+                {
+                    obj.Use();
                 }
             }
         }
